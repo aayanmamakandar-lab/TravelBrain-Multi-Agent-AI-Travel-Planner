@@ -693,6 +693,11 @@
     if (busy) { toast("Wait for the current plan to finish."); return; }
     threadId = null;
     messages.innerHTML = "";
+    input.value = "";
+    autosize();
+    builder.hidden = true;
+    builderToggle.classList.remove("is-on");
+    clearBuilder();
     updateEmptyState();
     if (isReady()) input.focus();
   }
@@ -730,6 +735,11 @@
 
   var builderToggle = $("builderToggle");
 
+  function clearBuilder() {
+    ["fFrom", "fTo", "fDate", "fDays", "fPeople", "fBudget"].forEach(function (id) { $(id).value = ""; });
+    document.querySelectorAll("#interestChips .chip").forEach(function (chip) { chip.classList.remove("on"); });
+  }
+
   builderToggle.addEventListener("click", function () {
     var show = builder.hidden;
     builder.hidden = !show;
@@ -742,8 +752,7 @@
   });
 
   $("builderClear").addEventListener("click", function () {
-    ["fFrom", "fTo", "fDate", "fDays", "fPeople", "fBudget"].forEach(function (id) { $(id).value = ""; });
-    document.querySelectorAll("#interestChips .chip").forEach(function (c) { c.classList.remove("on"); });
+    clearBuilder();
   });
 
   $("builderApply").addEventListener("click", function () {
